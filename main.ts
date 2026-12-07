@@ -42,6 +42,8 @@ if (/[.!?]/.test(body)) fail('line must be a single sentence');
 if (LINE.includes('  ')) fail('line must not contain doubled spaces');
 // A sentence starts with a capital letter.
 if (!/^[A-Z]/.test(LINE)) fail('line must start with a capital letter');
+// No tabs or control characters: the line must be clean printable text.
+if (/[\t\x00-\x1F\x7F]/.test(LINE)) fail('line must not contain tabs or control characters');
 
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(TARGET, LINE, 'utf8');
